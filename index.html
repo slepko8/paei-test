@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAEI Тест - Визначення управлінського стилю</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function(){
+            emailjs.init("mTxTIVfH3Ul7HRboF");
+        })();
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        /* Welcome Screen */
+        .welcome {
+            text-align: center;
+        }
+
+        .welcome h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .welcome p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Question */
+        .question-container {
+            display: none;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        .question {
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        /* Results */
+        .results {
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .profile-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-title h2 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .profile-code {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .chart-container {
+            margin: 40px 0;
+            padding: 30px;
+            background: #f8f9ff;
+            border-radius: 15px;
+        }
+
+        .chart {
+            width: 100%;
+            height: 300px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .bar {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bar-fill {
+            width: 100%;
+            background: linear-gradient(to top, #667eea 0%, #764ba2 100%);
+            border-radius: 10px 10px 0 0;
+            transition: height 0.5s ease;
+            position: relative;
+            min-height: 20px;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: bold;
+            color: #333;
+        }
+
+        .bar-label {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .profile-description {
+            margin: 30px 0;
+            padding: 25px;
+            background: #f8f9ff;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .profile-description h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .profile-description p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .question-text {
+                font-size: 18px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>PAEI Тест</h1>
+            <p>Визначення управлінського стилю за методологією Адізеса</p>
+        </div>
+
+        <div class="content">
+            <!-- Welcome Screen -->
+            <div id="welcome" class="welcome">
+                <h2>Вітаємо у PAEI тесті!</h2>
+                <p>Цей тест допоможе визначити ваш управлінський профіль за методологією Іцхака Адізеса.</p>
+                <p>PAEI - це чотири ключові ролі ефективного менеджера:</p>
+                <p><strong>P</strong> - Producer (Виробник результатів)<br>
+                   <strong>A</strong> - Administrator (Адміністратор)<br>
+                   <strong>E</strong> - Entrepreneur (Підприємець)<br>
+                   <strong>I</strong> - Integrator (Інтегратор)</p>
+                <p>Тест складається з 52 питань. Оцініть кожне твердження за шкалою від 1 до 5.</p>
+                <p>Для проходження тесту знадобиться приблизно 10-15 хвилин.</p>
+                
+                <div style="margin-top: 30px; max-width: 400px; margin-left: auto; margin-right: auto;">
+                    <input type="text" id="userName" placeholder="Ваше Ім'я та Прізвище" 
+                           style="width: 100%; padding: 15px; font-size: 16px; border: 2px solid #e0e0e0; border-radius: 10px; margin-bottom: 10px; box-sizing: border-box;">
+                    <input type="email" id="userEmail" placeholder="Ваш Email (опціонально)" 
+                           style="width: 100%; padding: 15px; font-size: 16px; border: 2px solid #e0e0e0; border-radius: 10px; box-sizing: border-box;">
+                </div>
+                
+                <button class="btn" onclick="startTest()">Почати тест</button>
+                <p id="nameError" style="color: #e74c3c; margin-top: 10px; display: none;">Будь ласка, введіть ваше ім'я та прізвище</p>
+            </div>
+
+            <!-- Test Screen -->
+            <div id="test" class="hidden">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">Питання 1 з 52</div>
+                </div>
+
+                <div id="questionsContainer"></div>
+
+                <div class="navigation">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">Назад</button>
+                    <button class="btn" id="nextBtn" onclick="nextQuestion()">Далі</button>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results" class="results">
+                <div class="profile-title">
+                    <h2>Ваш профіль:</h2>
+                    <div class="profile-code" id="profileCode">PAEI</div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart" id="chartContainer"></div>
+                </div>
+
+                <div class="profile-description" id="profileDescription"></div>
+
+                <div class="actions">
+                    <button class="btn" onclick="restartTest()">Пройти ще раз</button>
+                    <button class="btn btn-secondary" onclick="window.print()">Роздрукувати результати</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Test Data
+        const testData = {
+            questions: [
+                { id: 1, text: "Я завжди прагну виконати роботу якнайшвидше та ефективніше", role: "P" },
+                { id: 2, text: "Для мене атмосфера в команді важливіша за короткострокові результати", role: "I" },
+                { id: 3, text: "Я завжди створюю детальні плани перед початком роботи", role: "A" },
+                { id: 4, text: "Я постійно шукаю нові способи покращити свою роботу", role: "E" },
+                { id: 5, text: "Я легко знаходжу компроміси між різними точками зору", role: "I" },
+                { id: 6, text: "Мені важливо бачити конкретні результати своєї роботи", role: "P" },
+                { id: 7, text: "Мені подобається експериментувати з новими ідеями", role: "E" },
+                { id: 8, text: "Мені важливо, щоб робочі процеси були чітко описані", role: "A" },
+                { id: 9, text: "Я приділяю багато уваги почуттям та емоціям колег", role: "I" },
+                { id: 10, text: "Я почуваюся незадоволеним, якщо день минув без помітного прогресу", role: "P" },
+                { id: 11, text: "Я легко бачу можливості там, де інші бачать проблеми", role: "E" },
+                { id: 12, text: "Я звертаю увагу на дрібні деталі, які інші можуть пропустити", role: "A" },
+                { id: 13, text: "Мені подобається створювати атмосферу взаємопідтримки в команді", role: "I" },
+                { id: 14, text: "Я краще зроблю сам, ніж буду довго пояснювати іншим", role: "P" },
+                { id: 15, text: "Рутинна робота швидко мене втомлює", role: "E" },
+                { id: 16, text: "Я віддаю перевагу працювати за перевіреними інструкціями", role: "A" },
+                { id: 17, text: "Я вмію слухати і розуміти позицію кожного члена команди", role: "I" },
+                { id: 18, text: "Дедлайни мобілізують мене і додають енергії", role: "P" },
+                { id: 19, text: "Я не боюся ризикувати заради великих цілей", role: "E" },
+                { id: 20, text: "Мені подобається, коли все організовано і лежить на своїх місцях", role: "A" },
+                { id: 21, text: "Я інвестую час у побудову довгострокових відносин", role: "I" },
+                { id: 22, text: "Я фокусуюся на виконанні задач, а не на обговореннях", role: "P" },
+                { id: 23, text: "Мені подобається створювати щось нове з нуля", role: "E" },
+                { id: 24, text: "Я регулярно перевіряю, чи все йде за планом", role: "A" },
+                { id: 25, text: "Мені важливо, щоб усі в команді почувалися цінними", role: "I" },
+                { id: 26, text: "Мене дратує, коли зустрічі відволікають від робочих задач", role: "P" },
+                { id: 27, text: "Я швидко адаптуюся до змін на ринку", role: "E" },
+                { id: 28, text: "Мені важливо дотримуватись встановлених правил і процедур", role: "A" },
+                { id: 29, text: "Я допомагаю вирішувати конфлікти між людьми", role: "I" },
+                { id: 30, text: "Я вимірюю успіх кількістю завершених задач і проектів", role: "P" },
+                { id: 31, text: "Я бачу майбутні тренди раніше за інших", role: "E" },
+                { id: 32, text: "Я створюю чек-листи та системи для повторюваних задач", role: "A" },
+                { id: 33, text: "Я створюю середовище, де люди можуть відкрито висловлюватися", role: "I" },
+                { id: 34, text: "Я легко можу працювати кілька годин поспіль не відволікаючись", role: "P" },
+                { id: 35, text: "Мене надихають амбітні, навіть нереалістичні цілі", role: "E" },
+                { id: 36, text: "Я зберігаю всі важливі документи та листування", role: "A" },
+                { id: 37, text: "Мене турбує, коли хтось у команді почувається некомфортно", role: "I" },
+                { id: 38, text: "Мені складно відпочивати, якщо є незавершені справи", role: "P" },
+                { id: 39, text: "Я часто пропонію нові ідеї, про які інші не думають", role: "E" },
+                { id: 40, text: "Мені комфортно працювати в структурованому середовищі", role: "A" },
+                { id: 41, text: "Я регулярно цікавлюся, як справи у моїх колег", role: "I" },
+                { id: 42, text: "Я зосереджуюсь на виконанні задач, а не на довгих обговореннях", role: "P" },
+                { id: 43, text: "Мені важливо бути одним з кращих у своїй сфері", role: "E" },
+                { id: 44, text: "Я завжди вчасно надсилаю звіти та дотримуюсь домовленостей", role: "A" },
+                { id: 45, text: "Я вмію мотивувати команду в складні моменти", role: "I" },
+                { id: 46, text: "Мені подобається, коли є чіткі KPI та метрики результативності", role: "P" },
+                { id: 47, text: "Я легко відмовляюся від старого заради нового", role: "E" },
+                { id: 48, text: "Я прагну мінімізувати хаос та невизначеність у роботі", role: "A" },
+                { id: 49, text: "Я прагну, щоб усі відчували себе частиною єдиного цілого", role: "I" },
+                { id: 50, text: "Я вмію швидко приймати рішення і переходити до дії", role: "P" },
+                { id: 51, text: "Я прагну змінювати правила гри, а не грати за існуючими", role: "E" },
+                { id: 52, text: "Я віддаю перевагу послідовності та передбачуваності", role: "A" }
+            ],
+            roles: {
+                P: { name: "Producer", nameUa: "Виробник результатів", color: "#3498db" },
+                A: { name: "Administrator", nameUa: "Адміністратор", color: "#2ecc71" },
+                E: { name: "Entrepreneur", nameUa: "Підприємець", color: "#e74c3c" },
+                I: { name: "Integrator", nameUa: "Інтегратор", color: "#f39c12" }
+            },
+            profiles: {
+                "PAEI": { name: "Ідеальний менеджер", description: "Рідкісний баланс всіх чотирьох ролей. Здатний і виконувати, і систематизувати, і генерувати ідеї, і об'єднувати людей.", recommendations: ["Використовуйте свою універсальність для розв'язання складних бізнес-викликів", "Розвивайте команду менеджерів з різними профілями", "Стежте за балансом - не намагайтеся робити все самі"] },
+                "PAEi": { name: "Менеджер-організатор", description: "Сильний у виконанні, побудові систем та інноваціях. Трохи слабший у роботі з людьми.", recommendations: ["Приділяйте більше уваги потребам команди", "Делегуйте людські питання HR або заступнику з сильним I", "Практикуйте активне слухання та емпатію"] },
+                "PAeI": { name: "Стабільний лідер", description: "Виконує, систематизує та об'єднує людей. Менш схильний до ризиків та інновацій.", recommendations: ["Будьте відкриті до нових ідей від команди", "Виділяйте час на стратегічне мислення", "Запрошуйте в команду людей з високим E"] },
+                "PaEI": { name: "Лідер-новатор", description: "Поєднує виконання, інновації та роботу з людьми. Слабкий у систематизації.", recommendations: ["Найміть сильного COO або заступника з високим A", "Документуйте процеси для масштабування", "Не нехтуйте операційними деталями"] },
+                "Paei": { name: "Виконавець-універсал", description: "Присутні всі ролі на базовому рівні, але немає яскраво вираженої домінанти.", recommendations: ["Визначте, яку роль хочете розвивати", "Фокусуйтеся на поглибленні компетенцій", "Шукайте сильних менторів"] },
+                "P---": { name: "Одинокий герой", description: "Виключно орієнтований на виконання. Ігнорує процеси, інновації та людей.", recommendations: ["КРИТИЧНО: Вчіться делегувати", "Розвивайте терпіння до процесів", "Інвестуйте час у навчання інших"] },
+                "-A--": { name: "Бюрократ", description: "Зациклений на процесах і контролі.", recommendations: ["Пам'ятайте про кінцеву мету", "Вчіться бачити результат", "Розвивайте гнучкість"] },
+                "--E-": { name: "Підпалювач", description: "Генератор ідей без здатності виконувати.", recommendations: ["Вчіться доводити ідеї до реалізації", "Оберіть 1-2 ідеї замість 100", "Знайдіть партнера з високим P"] },
+                "---I": { name: "Супер-послідовник", description: "Фокус на гармонії та відносинах.", recommendations: ["Навчіться приймати жорсткі рішення", "Результат важливіший за гармонію", "Розвивайте асертивність"] },
+                "PA--": { name: "Менеджер-виконавець", description: "Сильний у виконанні та систематизації.", recommendations: ["Відкрийтеся новим ідеям", "Інвестуйте в розвиток людей", "Практикуйте делегування"] },
+                "P-E-": { name: "Динамічний виконавець", description: "Виконує й інновує без системності.", recommendations: ["Додайте процеси", "Будуйте команду", "Документуйте практики"] },
+                "P--I": { name: "Командний виконавець", description: "Досягає результатів через людей.", recommendations: ["Додайте системності", "Впроваджуйте процеси", "Будьте відкриті до нових підходів"] },
+                "-AE-": { name: "Стратег-систематизатор", description: "Будує системи для інновацій.", recommendations: ["Найміть виконавців", "Делегуйте людські питання", "Переходьте до дій"] },
+                "-A-I": { name: "Стабілізатор команди", description: "Створює системи і згуртовує людей.", recommendations: ["Фокусуйтеся на результатах", "Будьте відкриті до змін", "Підтримуйте інновації"] },
+                "-AEI": { name: "Стратегічний інтегратор", description: "Систематизує, інновує та об'єднує.", recommendations: ["Найміть виконавців", "Не застрягайте в плануванні", "Святкуйте quick wins"] },
+                "--EI": { name: "Натхненний лідер", description: "Генерує візію та згуртовує людей.", recommendations: ["Найміть COO з високим PA", "Делегуйте виконання", "Фокусуйтеся на стратегії"] }
+            }
+        };
+
+        // State
+        let currentQuestion = 0;
+        let answers = {};
+        let userName = '';
+        let userEmail = '';
+
+        // Initialize test
+        function initializeTest() {
+            const container = document.getElementById('questionsContainer');
+            testData.questions.forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = `question-container ${index === 0 ? 'active' : ''}`;
+                questionDiv.innerHTML = `
+                    <div class="question">
+                        <div class="question-text">${question.id}. ${question.text}</div>
+                        <div class="options">
+                            ${[1, 2, 3, 4, 5].map(value => `
+                                <div class="option" onclick="selectAnswer(${index}, ${value})">
+                                    <input type="radio" name="q${index}" value="${value}" id="q${index}_${value}">
+                                    <label for="q${index}_${value}">
+                                        ${value} - ${getScaleLabel(value)}
+                                    </label>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+            updateNavigation();
+        }
+
+        function getScaleLabel(value) {
+            const labels = {
+                1: "Зовсім не про мене",
+                2: "Рідко про мене",
+                3: "Інколи про мене",
+                4: "Часто про мене",
+                5: "Повністю про мене"
+            };
+            return labels[value];
+        }
+
+        function startTest() {
+            const nameInput = document.getElementById('userName').value.trim();
+            const emailInput = document.getElementById('userEmail').value.trim();
+            const nameError = document.getElementById('nameError');
+            
+            if (!nameInput) {
+                nameError.style.display = 'block';
+                return;
+            }
+            
+            userName = nameInput;
+            userEmail = emailInput;
+            nameError.style.display = 'none';
+            
+            document.getElementById('welcome').classList.add('hidden');
+            document.getElementById('test').classList.remove('hidden');
+            initializeTest();
+        }
+
+        function selectAnswer(questionIndex, value) {
+            answers[questionIndex] = value;
+            
+            // Update UI
+            const options = document.querySelectorAll(`.question-container:nth-child(${questionIndex + 1}) .option`);
+            options.forEach((option, i) => {
+                if (i === value - 1) {
+                    option.classList.add('selected');
+                    option.querySelector('input').checked = true;
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+
+            updateNavigation();
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < testData.questions.length - 1) {
+                document.querySelectorAll('.question-container')[currentQuestion].classList.remove('active');
+                currentQuestion++;
+                document.querySelectorAll('.question-container')[currentQuestion].classList.add('active');
+                updateProgress();
+                updateNavigation();
+                window.scrollTo(0, 0);
+            } else if (answers[currentQuestion] !== undefined) {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                document.querySelectorAll('.question-container')[currentQuestion].classList.remove('active');
+                currentQuestion--;
+                document.querySelectorAll('.question-container')[currentQuestion].classList.add('active');
+                updateProgress();
+                updateNavigation();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / testData.questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Питання ${currentQuestion + 1} з ${testData.questions.length}`;
+        }
+
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.style.visibility = currentQuestion === 0 ? 'hidden' : 'visible';
+            
+            if (currentQuestion === testData.questions.length - 1) {
+                nextBtn.textContent = 'Завершити';
+                nextBtn.disabled = answers[currentQuestion] === undefined;
+            } else {
+                nextBtn.textContent = 'Далі';
+                nextBtn.disabled = answers[currentQuestion] === undefined;
+            }
+        }
+
+        function calculateResults() {
+            const scores = { P: 0, A: 0, E: 0, I: 0 };
+            
+            testData.questions.forEach((question, index) => {
+                if (answers[index] !== undefined) {
+                    scores[question.role] += answers[index];
+                }
+            });
+
+            return scores;
+        }
+
+        function getProfileCode(scores) {
+            let code = '';
+            ['P', 'A', 'E', 'I'].forEach(role => {
+                if (scores[role] >= 52) {
+                    code += role;
+                } else if (scores[role] >= 33) {
+                    code += role.toLowerCase();
+                } else {
+                    code += '-';
+                }
+            });
+            return code;
+        }
+
+        function calculateIdealMatch(scores) {
+            // Ідеальний профіль: сильний P (52-65) + середній A (33-51)
+            
+            // 1. Нормалізація P (13-65 → 0-100%)
+            const pNormalized = ((scores.P - 13) / (65 - 13)) * 100;
+            
+            // 2. Оцінка A (оптимум 33-51, штраф за занадто низький або високий)
+            let aNormalized;
+            if (scores.A >= 33 && scores.A <= 51) {
+                // Ідеальний діапазон - максимум балів
+                aNormalized = 100;
+            } else if (scores.A < 33) {
+                // Занадто низький A - штраф
+                aNormalized = (scores.A / 33) * 100;
+            } else {
+                // Занадто високий A (>51) - легкий штраф за бюрократизм
+                const excess = scores.A - 51;
+                aNormalized = Math.max(70, 100 - (excess * 2));
+            }
+            
+            // 3. Фінальний score (P = 70% ваги, A = 30% ваги)
+            const finalScore = (pNormalized * 0.7) + (aNormalized * 0.3);
+            
+            return Math.round(finalScore);
+        }
+
+        function getMatchLabel(matchScore) {
+            if (matchScore >= 85) return { label: "Відмінний", color: "#2ecc71" };
+            if (matchScore >= 70) return { label: "Високий", color: "#3498db" };
+            if (matchScore >= 55) return { label: "Середній", color: "#f39c12" };
+            return { label: "Базовий", color: "#95a5a6" };
+        }
+
+        function sendEmail(scores, profileCode, matchScore) {
+            const profile = testData.profiles[profileCode] || testData.profiles["Paei"];
+            const matchLabel = getMatchLabel(matchScore);
+            
+            const emailParams = {
+                to_email: 'yura.slepko@gmail.com',
+                user_name: userName,
+                user_email: userEmail || 'Не вказано',
+                profile_code: profileCode,
+                profile_name: profile.name,
+                score_p: scores.P,
+                score_a: scores.A,
+                score_e: scores.E,
+                score_i: scores.I,
+                match_score: matchScore,
+                match_label: matchLabel.label,
+                profile_description: profile.description,
+                test_date: new Date().toLocaleDateString('uk-UA'),
+                test_time: new Date().toLocaleTimeString('uk-UA')
+            };
+
+            // Надсилання email через EmailJS
+            emailjs.send('service_382cxxj', 'template_8xipj3g', emailParams)
+                .then(function(response) {
+                    console.log('Email успішно надіслано!', response.status, response.text);
+                }, function(error) {
+                    console.error('Помилка надсилання email:', error);
+                });
+        }
+
+        function showResults() {
+            const scores = calculateResults();
+            const profileCode = getProfileCode(scores);
+            const matchScore = calculateIdealMatch(scores);
+            const matchLabel = getMatchLabel(matchScore);
+            
+            // Надсилання результатів на email
+            sendEmail(scores, profileCode, matchScore);
+            
+            // Hide test, show results
+            document.getElementById('test').classList.add('hidden');
+            document.getElementById('results').classList.add('active');
+
+            // Display profile code with user name
+            document.getElementById('profileCode').textContent = profileCode;
+            
+            // Add user name above profile
+            const profileTitle = document.querySelector('.profile-title');
+            let userNameDisplay = document.getElementById('userNameDisplay');
+            if (!userNameDisplay) {
+                userNameDisplay = document.createElement('p');
+                userNameDisplay.id = 'userNameDisplay';
+                userNameDisplay.style.fontSize = '20px';
+                userNameDisplay.style.color = '#666';
+                userNameDisplay.style.marginBottom = '20px';
+                profileTitle.insertBefore(userNameDisplay, profileTitle.firstChild);
+            }
+            userNameDisplay.textContent = userName;
+            
+            // Add operational efficiency index (hidden evaluation)
+            let matchDisplay = document.getElementById('matchDisplay');
+            if (!matchDisplay) {
+                matchDisplay = document.createElement('div');
+                matchDisplay.id = 'matchDisplay';
+                matchDisplay.style.marginTop = '20px';
+                matchDisplay.style.padding = '20px';
+                matchDisplay.style.background = '#f8f9ff';
+                matchDisplay.style.borderRadius = '15px';
+                matchDisplay.style.borderLeft = `5px solid ${matchLabel.color}`;
+                matchDisplay.style.textAlign = 'center';
+                profileTitle.appendChild(matchDisplay);
+            }
+            matchDisplay.innerHTML = `
+                <div style="font-size: 16px; color: #666; margin-bottom: 8px;">Індекс операційної ефективності</div>
+                <div style="font-size: 42px; font-weight: bold; color: ${matchLabel.color}; margin-bottom: 5px;">${matchScore}/100</div>
+                <div style="font-size: 14px; color: #666;">${matchLabel.label} рівень</div>
+            `;
+
+            // Display chart
+            const chartContainer = document.getElementById('chartContainer');
+            chartContainer.innerHTML = '';
+            ['P', 'A', 'E', 'I'].forEach(role => {
+                const percentage = (scores[role] / 65) * 100;
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                bar.innerHTML = `
+                    <div class="bar-fill" style="height: ${percentage}%; background: ${testData.roles[role].color}">
+                        <div class="bar-value">${scores[role]}</div>
+                    </div>
+                    <div class="bar-label">${role}</div>
+                `;
+                chartContainer.appendChild(bar);
+            });
+
+            // Display profile description
+            const profile = testData.profiles[profileCode] || testData.profiles["Paei"];
+            const descContainer = document.getElementById('profileDescription');
+            descContainer.innerHTML = `
+                <h3>${profile.name}</h3>
+                <p>${profile.description}</p>
+            `;
+
+            window.scrollTo(0, 0);
+        }
+
+        function restartTest() {
+            currentQuestion = 0;
+            answers = {};
+            userName = '';
+            userEmail = '';
+            document.getElementById('userName').value = '';
+            document.getElementById('userEmail').value = '';
+            document.getElementById('results').classList.remove('active');
+            document.getElementById('welcome').classList.remove('hidden');
+            document.getElementById('test').classList.add('hidden');
+            document.getElementById('questionsContainer').innerHTML = '';
+        }
+
+        // Print styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @media print {
+                body { background: white; padding: 0; }
+                .container { box-shadow: none; }
+                .btn, .navigation { display: none; }
+                .actions { display: none; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
